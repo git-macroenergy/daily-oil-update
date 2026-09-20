@@ -1557,6 +1557,44 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-09-20",
+      "items": [
+        {
+          "headline": "The Largest Drone Attack of the Year Just Hit a Refinery 25km From the Kremlin \u2014 So Much for Trump's Energy Ceasefire",
+          "theme": "moscow-refinery-strike-ceasefire-collapse",
+          "hashtags": [
+            "Russia",
+            "DieselMarket",
+            "RefineryOutage",
+            "OilGeopolitics",
+            "Ukraine"
+          ]
+        },
+        {
+          "headline": "The Houthis Didn't Just Hit a Saudi Airbase This Time \u2014 They Torched a Fuel Depot at Riyadh's Own International Airport",
+          "theme": "houthi-riyadh-airport-fuel-depot-strike",
+          "hashtags": [
+            "Houthis",
+            "SaudiArabia",
+            "OilSupply",
+            "GeopoliticalRisk",
+            "JetFuel"
+          ]
+        },
+        {
+          "headline": "Kazakhstan Is About to Pull Nearly 100,000 bpd Off the Market for Three Weeks \u2014 Right When Nobody Can Spare a Barrel",
+          "theme": "karachaganak-maintenance-supply-cut",
+          "hashtags": [
+            "Kazakhstan",
+            "CPC",
+            "CrudeSupply",
+            "OilSupply",
+            "Chevron"
+          ]
+        }
+      ]
     }
   ]
 }
