@@ -1595,6 +1595,44 @@
           ]
         }
       ]
+    },
+    {
+      "date": "2026-09-21",
+      "items": [
+        {
+          "headline": "Brent Just Fell for a Fourth Straight Day on a Hormuz Traffic Signal \u2014 That's a Thinner Reed Than Traders Think",
+          "theme": "hormuz-traffic-signal-price-unwind",
+          "hashtags": [
+            "StraitOfHormuz",
+            "OilPrices",
+            "CrudeSupply",
+            "OilForecast",
+            "GeopoliticalRisk"
+          ]
+        },
+        {
+          "headline": "Guyana's Oil Output Is Slipping Just as Exxon's Next 250,000 Barrels Are About to Land",
+          "theme": "guyana-output-dip-uaru-startup-race",
+          "hashtags": [
+            "Guyana",
+            "ExxonMobil",
+            "CrudeSupply",
+            "OilForecast",
+            "SouthAmerica"
+          ]
+        },
+        {
+          "headline": "China Just Set a Jet Fuel Export Record \u2014 While Its Own Diesel Tank Is Running Toward Empty",
+          "theme": "china-export-record-domestic-inventory-squeeze",
+          "hashtags": [
+            "China",
+            "DieselMarket",
+            "JetFuel",
+            "CrudeSupply",
+            "GasolinePrices"
+          ]
+        }
+      ]
     }
   ]
 }
