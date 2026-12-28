@@ -62,7 +62,7 @@ def call_claude(prompt: str) -> str:
         "model": MODEL,
         "max_tokens": 8000,
         "messages": [{"role": "user", "content": prompt}],
-        "tools": [{"type": "web_search_20250305", "name": "web_search"}],
+        "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}],
     }
 
     req = urllib.request.Request(
@@ -198,7 +198,7 @@ def main():
 
     raw = call_claude(prompt)
     parsed = extract_json(raw)
-    items = parsed.get("items", [])[:3]
+    items = parsed.get("items", [])[:1]
 
     if not items:
         print("No items returned; skipping post for today.", file=sys.stderr)
