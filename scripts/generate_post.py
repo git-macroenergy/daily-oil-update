@@ -76,8 +76,13 @@ def call_claude(prompt: str) -> str:
         method="POST",
     )
 
-    with urllib.request.urlopen(req, timeout=300) as resp:
-        data = json.loads(resp.read().decode("utf-8"))
+    
+    try:
+        with urllib.request.urlopen(req, timeout=300) as resp:
+            data = json.loads(resp.read().decode("utf-8"))
+    except urllib.error.HTTPError as e:
+        print("API error body:", e.read().decode("utf-8"), file=sys.stderr)
+        sys.exit(1)
 
     # Web search can trigger multiple turns; if the API returns a stop reason
     # requiring a follow-up (tool use still pending), loop until we get text.
