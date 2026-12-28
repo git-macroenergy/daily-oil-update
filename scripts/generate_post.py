@@ -15,6 +15,7 @@ import os
 import re
 import sys
 import urllib.request
+import urllib.error
 from datetime import date, datetime, timezone, timedelta
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -25,7 +26,7 @@ X_QUEUE_PATH = os.path.join(REPO_ROOT, "data", "x_queue.json")
 X_POST_INTERVAL_HOURS = 2
 
 API_URL = "https://api.anthropic.com/v1/messages"
-MODEL = "claude-sonnet-5"  # update if your account uses a different model string
+MODEL = "claude-haiku-5-5"  # update if your account uses a different model string
 RECENT_LOOKBACK = 7  # how many past days of log entries to check for staleness
 
 
@@ -51,7 +52,6 @@ def recent_themes(log, n=RECENT_LOOKBACK):
             lines.append(f"- {entry['date']}: {item['theme']} — {item['headline']} ({tags})")
     return "\n".join(lines) if lines else "(no prior entries)"
 
-
 def call_claude(prompt: str) -> str:
     api_key = os.environ.get("ANTHROPIC_API_KEY")
     if not api_key:
@@ -60,7 +60,7 @@ def call_claude(prompt: str) -> str:
 
     body = {
         "model": MODEL,
-        "max_tokens": 8000,
+        "max_tokens": 16000,
         "messages": [{"role": "user", "content": prompt}],
         "tools": [{"type": "web_search_20250305", "name": "web_search", "max_uses": 3}],
     }
@@ -76,13 +76,19 @@ def call_claude(prompt: str) -> str:
         method="POST",
     )
 
-    
     try:
         with urllib.request.urlopen(req, timeout=300) as resp:
             data = json.loads(resp.read().decode("utf-8"))
     except urllib.error.HTTPError as e:
         print("API error body:", e.read().decode("utf-8"), file=sys.stderr)
         sys.exit(1)
+
+    text_blocks = [b["text"] for b in data.get("content", []) if b.get("type") == "text"]
+    if not text_blocks:
+        print("ERROR: no text content in API response:", json.dumps(data)[:2000], file=sys.stderr)
+        sys.exit(1)
+    return "\n".join(text_blocks)
+    
 
     # Web search can trigger multiple turns; if the API returns a stop reason
     # requiring a follow-up (tool use still pending), loop until we get text.
