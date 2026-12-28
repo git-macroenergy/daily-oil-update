@@ -3,7 +3,7 @@
 Daily oil/refining/products news post generator.
 
 Run by .github/workflows/daily-post.yml on a schedule. Calls the Claude API
-with web search enabled, drafts up to 3 post ideas from the last 3 days of
+with web search enabled, drafts 1 post idea from the last 3 days of
 industry news, avoids repeating recent themes (data/post-log.json), writes
 a new Jekyll post into _posts/, and updates the log.
 
@@ -108,10 +108,10 @@ def slugify(text: str) -> str:
 
 def build_prompt(avoid: str) -> str:
     return f"""You are drafting content for a crude oil / refining / oil products
-industry blog. Use web search to research the last 3 days of news in this
-space: crude prices, OPEC+ decisions, refinery outages/maintenance,
+industry blog. Use web search to research the last 2 days of news in this
+space: crude prices, refinery outages/maintenance,
 supply-demand shifts, geopolitical events, regulatory changes, and major
-company moves.
+oil company moves.
 
 Prioritize timely, specific angles with a clear point of view. Skip generic
 recaps. Practical tone, no hype. Lead each post with a forward-looking or
@@ -122,7 +122,7 @@ development (in which case frame it explicitly as an update and say what
 changed):
 {avoid}
 
-Return up to 3 post ideas as ONLY a JSON object, no preamble, no markdown
+Return exactly 1 post idea as ONLY a JSON object, no preamble, no markdown
 fences, in exactly this shape:
 
 {{
